@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Studio sombre : anthracite, surfaces étagées, accents violet → bleu électrique. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-bg: #0c0c10;
+  --color-surface: #131319;
+  --color-surface-2: #1a1a22;
+  --color-surface-3: #23232d;
+  --color-line: #2a2a36;
+  --color-line-strong: #3a3a48;
+  --color-fg: #ececf1;
+  --color-muted: #9a9aab;
+  --color-faint: #6b6b7c;
+
+  --color-accent: #8b5cf6;
+  --color-accent-strong: #7c3aed;
+  --color-electric: #3b82f6;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-track-video: #6d5bd0;
+  --color-track-audio: #1f9d8a;
+  --color-track-text: #c2410c;
+  --color-track-image: #2563eb;
+  --color-track-overlay: #be185d;
+
+  --radius-card: 14px;
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection { background: color-mix(in oklab, var(--color-accent) 45%, transparent); }
+  *:focus-visible { outline: 2px solid var(--color-electric); outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--color-surface-3); border-radius: 8px; border: 2px solid var(--color-bg); }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-accent) 0%, var(--color-electric) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-brand {
+  background: linear-gradient(120deg, var(--color-accent-strong) 0%, var(--color-electric) 100%);
+}
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-surface-2) 0px, var(--color-surface-3) 120px, var(--color-surface-2) 240px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

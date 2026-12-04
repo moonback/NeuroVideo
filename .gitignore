@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.log
+storage/
+packages/database/src/generated/
+apps/web/test-results/
+apps/web/playwright-report/
+*.tsbuildinfo

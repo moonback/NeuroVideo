@@ -1,0 +1,33 @@
+{
+  "name": "neurovideo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NeuroVideo — plateforme SaaS de création vidéo par IA",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter \"./packages/**\" run build",
+    "build": "pnpm build:packages && pnpm --filter \"./apps/**\" run build",
+    "dev": "pnpm build:packages && pnpm --parallel --filter \"./apps/**\" run dev",
+    "lint": "eslint .",
+    "typecheck": "pnpm build:packages && pnpm -r --parallel run typecheck",
+    "test": "pnpm build:packages && pnpm -r --workspace-concurrency=1 run test",
+    "test:e2e": "pnpm --filter @neurovideo/web run test:e2e",
+    "db:generate": "pnpm --filter @neurovideo/database run db:generate",
+    "db:migrate": "pnpm --filter @neurovideo/database run db:migrate",
+    "db:deploy": "pnpm --filter @neurovideo/database run db:deploy",
+    "db:seed": "pnpm --filter @neurovideo/database run db:seed",
+    "infra:up": "docker compose up -d postgres redis",
+    "infra:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.48.0"
+  }
+}

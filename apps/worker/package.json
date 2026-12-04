@@ -1,0 +1,28 @@
+{
+  "name": "@neurovideo/worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@neurovideo/configuration": "workspace:*",
+    "@neurovideo/database": "workspace:*",
+    "@neurovideo/editor-core": "workspace:*",
+    "@neurovideo/provider-adapters": "workspace:*",
+    "@neurovideo/shared": "workspace:*",
+    "@neurovideo/storage": "workspace:*",
+    "@socket.io/redis-emitter": "^5.1.0",
+    "bullmq": "^5.65.0",
+    "ioredis": "^5.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "vitest": "^4.0.10"
+  }
+}
